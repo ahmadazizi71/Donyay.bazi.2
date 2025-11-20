@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دنیای ریاضی پایه دوم ابتدایی</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .math-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255,255,255,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255,255,255,0.1) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        .game-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            flex: 1;
+        }
+        
+        /* صفحه ورود نام */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .login-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .login-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1em;
+            text-align: center;
+        }
+        
+        .login-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* فوتر سازنده */
+        .footer {
+            background: rgba(0,0,0,0.2);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            backdrop-filter: blur(5px);
+        }
+        
+        .footer h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            color: #ffecd2;
+        }
+        
+        .footer p {
+            margin: 2px 0;
+            opacity: 0.9;
+        }
+        
+        .main-menu {
+            text-align: center;
+            padding: 20px 10px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .main-menu h1 {
+            color: white;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        
+        .grade-title {
+            color: white;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        /* نمایش نام دانش‌آموز */
+        .student-info {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .student-name {
+            font-weight: bold;
+            color: #ffecd2;
+        }
+        
+        /* منوی 2 ستونه */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-items {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .main-menu h1 {
+                font-size: 1.8em;
+            }
+            
+            .grade-title {
+                font-size: 1.1em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .menu-items {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .main-menu h1 {
+                font-size: 1.6em;
+            }
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+        
+        .menu-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+        
+        .menu-item h2 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .menu-item p {
+            color: #666;
+            font-size: 0.8em;
+        }
+        
+        .game-section {
+            display: none;
+            margin-top: 20px;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .game-section.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .back-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1em;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+        
+        .game-area {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.3em;
+            }
+        }
+        
+        .level-indicator {
+            color: #667eea;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .score-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 8px 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .score-item .label {
+            font-size: 0.7em;
+            color: #666;
+        }
+        
+        .score-item .value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #d63031;
+        }
+        
+        .question {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 15px;
+            direction: ltr;
+        }
+        
+        @media (max-width: 768px) {
+            .question {
+                font-size: 1.5em;
+            }
+        }
+        
+        .instruction {
+            text-align: center;
+            font-size: 1em;
+            color: #555;
+            margin-bottom: 15px;
+            padding: 8px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-right: 3px solid #ffc107;
+        }
+        
+        .blocks-area {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .block-section {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-width: 150px;
+            flex: 1;
+        }
+        
+        .block-section h3 {
+            text-align: center;
+            margin-bottom: 8px;
+            color: #2d3436;
+            font-size: 1em;
+            min-height: 30px;
+        }
+        
+        .available-blocks, .selected-blocks {
+            display: flex;
+            flex-direction: row !important;
+            flex-wrap: wrap;
+            gap: 3px;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 50px;
+            padding: 5px 3px;
+            border-radius: 6px;
+        }
+        
+        .chinhe {
+            width: 35px;
+            height: 22px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.65em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            position: relative;
+            margin: 1px;
+        }
+        
+        .chinhe:hover {
+            transform: scale(1.1);
+        }
+        
+        .chinhe:active {
+            transform: scale(0.95);
+        }
+        
+        .chinhe.green {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+        
+        .chinhe.orange {
+            background: linear-gradient(135deg, #fa8231 0%, #ff6b35 100%);
+        }
+        
+        .chinhe.result-green {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+        
+        .chinhe.result-orange {
+            background: linear-gradient(135deg, #fa8231 0%, #ff6b35 100%);
+        }
+        
+        .chinhe.crossed::after {
+            content: '✖';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #e74c3c;
+            font-size: 1em;
+            font-weight: bold;
+        }
+        
+        .answer-input-container {
+            text-align: center;
+            margin-top: 10px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .answer-input-label {
+            font-size: 1em;
+            color: #2d3436;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .answer-input {
+            width: 100px;
+            padding: 8px;
+            font-size: 1.3em;
+            text-align: center;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            font-family: 'Vazirmatn', sans-serif;
+            margin: 0 5px;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .answer-section {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1em;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            margin: 3px;
+        }
+        
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .btn.next {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .feedback {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 10px 0;
+            min-height: 30px;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .feedback.correct {
+            color: #27ae60;
+            background: rgba(39, 174, 96, 0.1);
+            border: 1px solid #27ae60;
+        }
+        
+        .feedback.wrong {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid #e74c3c;
+        }
+        
+        .explanation {
+            background: #e8f4f8;
+            padding: 10px;
+            border-radius: 8px;
+            border-right: 3px solid #3498db;
+            margin-top: 8px;
+            font-size: 1em;
+            line-height: 1.4;
+            display: none;
+        }
+        
+        .mental-input-container {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .mental-answer-input {
+            width: 120px;
+            padding: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-family: 'Vazirmatn', sans-serif;
+            margin: 0 5px;
+        }
+        
+        .mental-submit-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.1em;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .mental-submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .dice {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+            .dice {
+                width: 70px;
+                height: 70px;
+            }
+        }
+        
+        .dice:hover {
+            transform: scale(1.05);
+        }
+        
+        .dice-dot {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .dice-dot {
+                width: 14px;
+                height: 14px;
+            }
+        }
+        
+        .plus-sign {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* ==================== استایل‌های جدید محور اعداد ==================== */
+        .number-line-container {
+            position: relative;
+            height: 120px;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 10px;
+            overflow-x: auto;
+        }
+        
+        .number-line {
+            position: relative;
+            height: 60px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 30px;
+            overflow: hidden;
+            min-width: 800px;
+        }
+        
+        .line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #667eea;
+            transform: translateY(-50%);
+        }
+        
+        .number-mark {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-weight: bold;
+            color: #2d3436;
+            width: 30px;
+            font-size: 0.9em;
+        }
+        
+        .number-mark::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: #667eea;
+        }
+        
+        .marker-container {
+            position: absolute;
+            top: 5px;
+            width: 40px;
+            height: 40px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            z-index: 10;
+            transform: translateX(-50%);
+        }
+        
+        .marker {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            border-radius: 50%;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .trail {
+            position: absolute;
+            top: 45%;
+            height: 10px;
+            border-radius: 5px;
+            opacity: 0.7;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+        
+        .trail.first-move {
+            background: linear-gradient(90deg, rgba(39, 174, 96, 0.7), rgba(46, 204, 113, 0.7));
+        }
+        
+        .trail.second-move {
+            background: linear-gradient(90deg, rgba(255, 193, 7, 0.7), rgba(255, 235, 59, 0.7));
+        }
+        
+        .trail.subtract-move {
+            background: linear-gradient(90deg, rgba(231, 76, 60, 0.7), rgba(192, 57, 43, 0.7));
+        }
+        
+        .position-indicator {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        .numberline-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .move-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1.2em;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .move-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .movement-label {
+            font-size: 0.8em;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        .target-marker {
+            position: absolute;
+            top: -5px;
+            width: 40px;
+            height: 40px;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px dashed #667eea;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .step.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .step.completed {
+            background: #27ae60;
+            color: white;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .success-animation {
+            animation: successPulse 0.5s ease-out;
+        }
+        
+        @keyframes diceRoll {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .bounce-animation {
+            animation: bounce 0.5s ease-out;
+        }
+        
+        /* ==================== استایل‌های بازی فرآیندی ==================== */
+        .process-level-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .process-level-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .process-level-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 10px;
+            border-radius: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Vazirmatn', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-level-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .process-level-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+            transform: scale(1.05);
+        }
+
+        .process-operator {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .process-problem-area {
+            background: #f0f4ff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin: 20px 0;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 3px dashed #667eea;
+            direction: rtl;
+        }
+
+        .process-vertical-sum {
+            font-size: 48px;
+            font-weight: bold;
+            line-height: 1.8;
+            color: #333;
+            direction: ltr;
+            display: inline-block;
+            text-align: right;
+            min-width: 150px;
+            font-family: Tahoma, sans-serif;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .process-vertical-sum {
+                font-size: 36px;
+            }
+        }
+
+        .process-line {
+            border-top: 4px solid #764ba2;
+            width: 120px;
+            margin: 10px 0;
+            direction: ltr;
+        }
+
+        .process-input-area {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .process-answer-input {
+            font-size: 36px;
+            padding: 15px;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            width: 150px;
+            text-align: center;
+            font-family: Tahoma, sans-serif;
+            direction: ltr;
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .process-answer-input {
+                font-size: 28px;
+                width: 120px;
+                padding: 12px;
+            }
+        }
+
+        .process-answer-input:focus {
+            outline: none;
+            border-color: #f093fb;
+            box-shadow: 0 0 10px rgba(240, 147, 251, 0.5);
+        }
+
+        .process-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .process-action-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Vazirmatn', sans-serif;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .process-action-btn {
+                font-size: 18px;
+                padding: 12px 20px;
+            }
+        }
+
+        .process-action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .process-check-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+
+        .process-new-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #f39c12 100%);
+        }
+
+        .process-hint-box {
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #f093fb;
+            max-width: 90%;
+            direction: rtl;
+            animation: fadeIn 0.5s;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحه ورود نام -->
+    <div id="loginModal" class="login-modal">
+        <div class="login-content">
+            <h2>لطفاً نام و نام خانوادگی خود را وارد کنید</h2>
+            <input type="text" id="studentName" class="login-input" placeholder="مثال: علی رضایی">
+            <button id="startGameBtn" class="login-btn">شروع بازی</button>
+        </div>
+    </div>
+
+    <div class="math-bg"></div>
+    <div class="game-container">
+        
+        <!-- نمایش نام دانش‌آموز -->
+        <div id="studentInfo" class="student-info" style="display: none;">
+            <span>نام دانش‌آموز: <span id="displayStudentName" class="student-name"></span> — امتیاز: <span id="overallScore">۰</span></span>
+        </div>
+        
+        <!-- صفحه اصلی منو -->
+        <div id="mainMenu" class="main-menu" style="display: none;">
+            <h1>🎯 دنیای ریاضی 🎯</h1>
+            <div class="grade-title">پایه دوم ابتدایی</div>
+            <div class="menu-items">
+                <div class="menu-item" onclick="showGame('blocks')">
+                    <div class="menu-icon">🧮</div>
+                    <h2>جمع و تفریق با چینه‌ها</h2>
+                    <p>بازی با چینه‌های ده‌تایی</p>
+                </div>
+                <div class="menu-item" onclick="showGame('mental')">
+                    <div class="menu-icon">🧠</div>
+                    <h2>جمع و تفریق ذهنی</h2>
+                    <p>محاسبات سریع ذهنی</p>
+                </div>
+                <div class="menu-item" onclick="showGame('dice')">
+                    <div class="menu-icon">🎲</div>
+                    <h2>جمع و تفریق با تاس</h2>
+                    <p>بازی با تصاویر تاس</p>
+                </div>
+                <div class="menu-item" onclick="showGame('numberline')">
+                    <div class="menu-icon">📏</div>
+                    <h2>جمع و تفریق روی محور</h2>
+                    <p>حرکت روی محور اعداد</p>
+                </div>
+                <div class="menu-item" onclick="showGame('process')">
+                    <div class="menu-icon">🪜</div>
+                    <h2>جمع و تفریق فرآیندی</h2>
+                    <p>نردبان اعداد</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- بخش بازی چینه‌ها -->
+        <div id="blocksSection" class="game-section">
+            <button class="back-btn" onclick="backToMenu()">← بازگشت به منو</button>
+            <div class="game-area">
+                <div class="header">
+                    <h1>جمع و تفریق با چینه‌ها</h1>
+                    <div class="level-indicator">مرحله: <span id="blocksLevel">۱</span></div>
+                </div>
+                
+                <div class="score-board">
+                    <div class="score-item">
+                        <div class="label">امتیاز</div>
+                        <div class="value" id="blocksScore">۰</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="label">سوال</div>
+                        <div class="value" id="blocksQuestionNum">۱/۱۵</div>
+                    </div>
+                </div>
+                
+                <div class="instruction" id="blocksInstruction">🧮 چینه‌های سبز و نارنجی را انتخاب کنید تا جمع را نشان دهید</div>
+                <div class="question" id="blocksQuestionText"></div>
+                <div class="blocks-area" id="blocksArea"></div>
+                
+                <div class="answer-input-container">
+                    <label class="answer-input-label">جواب نهایی:</label>
+                    <input type="number" class="answer-input" id="blocksAnswer" placeholder="؟" min="0" max="200">
+                </div>
+                
+                <div class="answer-section">
+                    <button class="btn" id="blocksCheckBtn">بررسی پاسخ ✓</button>
+                    <div class="feedback" id="blocksFeedback"></div>
+                    <div class="explanation" id="blocksExplanation"></div>
+                    <button class="btn next" id="blocksNextBtn" style="display:none;">سوال بعدی ➡️</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- بخش بازی ذهنی -->
+        <div id="mentalSection" class="game-section">
+            <button class="back-btn" onclick="backToMenu()">← بازگشت به منو</button>
+            <div class="game-area">
+                <div class="header">
+                    <h1>جمع و تفریق ذهنی</h1>
+                    <div class="level-indicator">مرحله: <span id="mentalLevel">۱</span></div>
+                </div>
+                
+                <div class="score-board">
+                    <div class="score-item">
+                        <div class="label">امتیاز</div>
+                        <div class="value" id="mentalScore">۰</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="label">سوال</div>
+                        <div class="value" id="mentalQuestionNum">۱/۱۵</div>
+                    </div>
+                </div>
+                
+                <div class="instruction" id="mentalInstruction">🧠 عددها را در ذهن جمع یا تفریق کن و جواب را تایپ کن!</div>
+                <div class="question" id="mentalQuestionText"></div>
+                <div class="mental-input-container">
+                    <input type="number" class="mental-answer-input" id="mentalAnswer" placeholder="؟" min="0" max="200">
+                    <button class="mental-submit-btn" id="mentalCheckBtn">✓ جواب بده</button>
+                </div>
+                <div class="feedback" id="mentalFeedback"></div>
+                <div class="explanation" id="mentalExplanation"></div>
+                <button class="btn next" id="mentalNextBtn" style="display:none;">سوال بعدی ➡️</button>
+            </div>
+        </div>
+        
+        <!-- بخش بازی تاس -->
+        <div id="diceSection" class="game-section">
+            <button class="back-btn" onclick="backToMenu()">← بازگشت به منو</button>
+            <div class="game-area">
+                <div class="header">
+                    <h1>جمع و تفریق با تاس</h1>
+                    <div class="level-indicator">امتیاز: <span id="diceScore">۰</span></div>
+                </div>
+                
+                <div class="instruction" id="diceInstruction">🎲 تعداد خانه‌های روی هر تاس را بشمار و با هم جمع یا تفریق کن!</div>
+                
+                <div class="dice-container" id="diceContainer">
+                    <div class="dice" id="dice1"></div>
+                    <div class="plus-sign" id="diceOperator">+</div>
+                    <div class="dice" id="dice2"></div>
+                </div>
+                
+                <div class="answer-input-container">
+                    <input type="number" class="answer-input" id="diceAnswer" placeholder="؟" min="0" max="12">
+                    <button class="btn" id="diceCheckBtn">بررسی پاسخ ✓</button>
+                </div>
+                
+                <div class="feedback" id="diceFeedback"></div>
+                <button class="btn next" id="diceNextBtn" style="display:none;">سوال بعدی ➡️</button>
+            </div>
+        </div>
+        
+        <!-- بخش بازی محور اعداد (بهبود یافته) -->
+        <div id="numberlineSection" class="game-section">
+            <button class="back-btn" onclick="backToMenu()">← بازگشت به منو</button>
+            <div class="game-area">
+                <div class="header">
+                    <h1>جمع و تفریق روی محور (۱۰تایی)</h1>
+                    <div class="level-indicator">امتیاز: <span id="numberlineScore">۰</span></div>
+                </div>
+                
+                <div class="instruction" id="numberlineInstruction">
+                    برای جمع: ابتدا با رنگ سبز تا عدد اول بروید، سپس با رنگ زرد تا عدد دوم. برای تفریق: با رنگ سبز تا عدد اول، سپس با رنگ قرمز به عقب برگردید.
+                </div>
+                
+                <div class="question" id="numberlineQuestion">۲۰ + ۳۰ = ؟</div>
+                
+                <div class="step-indicator">
+                    <div class="step" id="step1">شروع (۰)</div>
+                    <div class="step" id="step2">عدد اول</div>
+                    <div class="step" id="step3">عدد دوم</div>
+                </div>
+                
+                <div class="number-line-container">
+                    <div class="number-line" id="numberLine">
+                        <div class="line"></div>
+                        <div class="position-indicator" id="positionIndicator">موقعیت: ۰</div>
+                    </div>
+                </div>
+                
+                <div class="numberline-controls">
+                    <div class="control-group">
+                        <button class="move-btn" onclick="movePlayer(-10)">⬅️ -۱۰</button>
+                        <div class="movement-label">حرکت به عقب</div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button class="move-btn" onclick="movePlayer(10)">+۱۰ ➡️</button>
+                        <div class="movement-label">حرکت به جلو</div>
+                    </div>
+                </div>
+                
+                <div class="answer-input-container">
+                    <label class="answer-input-label">جواب شما:</label>
+                    <input type="number" class="answer-input" id="numberlineAnswer" placeholder="؟" min="0" max="100">
+                    <button class="btn" id="numberlineCheckBtn">بررسی جواب ✓</button>
+                </div>
+                
+                <div class="feedback" id="numberlineFeedback"></div>
+                <button class="btn next" id="numberlineNextBtn" style="display:none;">سوال بعدی ➡️</button>
+            </div>
+        </div>
+        
+        <!-- بخش بازی فرآیندی (نردبان اعداد) -->
+        <div id="processSection" class="game-section">
+            <button class="back-btn" onclick="backToMenu()">← بازگشت به منو</button>
+            <div class="game-area">
+                <div class="header">
+                    <h1>جمع و تفریق فرآیندی</h1>
+                    <div class="level-indicator">مرحله: <span id="processLevel">۱</span></div>
+                </div>
+                
+                <div class="score-board">
+                    <div class="score-item">
+                        <div class="label">امتیاز</div>
+                        <div class="value" id="processScore">۰</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="label">سوال</div>
+                        <div class="value" id="processQuestionNum">۱/۱۵</div>
+                    </div>
+                </div>
+
+                <div class="instruction" id="processInstruction">🪜 عددها را روی هم بنویس و جمع یا تفریق کن، مثل نردبان!</div>
+
+                <div id="processGameContent">
+                    <div class="process-level-selector">
+                        <button class="process-level-btn active" onclick="setProcessLevel('single-add')">
+                            <span class="process-operator">+</span>
+                            جمع تک‌رقمی
+                        </button>
+                        <button class="process-level-btn" onclick="setProcessLevel('single-subtract')">
+                            <span class="process-operator">−</span>
+                            تفریق تک‌رقمی
+                        </button>
+                        <button class="process-level-btn" onclick="setProcessLevel('tens-add')">
+                            <span class="process-operator">+</span>
+                            جمع ده‌تایی‌ها
+                        </button>
+                        <button class="process-level-btn" onclick="setProcessLevel('tens-subtract')">
+                            <span class="process-operator">−</span>
+                            تفریق ده‌تایی‌ها
+                        </button>
+                    </div>
+
+                    <div class="process-problem-area" id="processProblemArea">
+                        <p style="font-size: 20px; color: #666;">یک سطح رو انتخاب کن و «مسئله جدید» رو بزن!</p>
+                    </div>
+
+                    <div class="process-input-area hidden" id="processInputArea">
+                        <input type="text" inputmode="numeric" class="process-answer-input" id="processAnswerInput" 
+                               placeholder="?" onkeypress="if(event.key === 'Enter') checkProcessAnswer()" dir="ltr">
+                        <button class="process-action-btn process-check-btn" id="processCheckBtn" onclick="checkProcessAnswer()">بررسی جواب ✓</button>
+                    </div>
+
+                    <div class="process-buttons">
+                        <button class="process-action-btn process-new-btn" onclick="newProcessProblem()">مسئله جدید 🎲</button>
+                    </div>
+
+                    <div class="feedback" id="processFeedback"></div>
+                    <div class="process-hint-box hidden" id="processHintBox"></div>
+                </div>
+                
+                <button class="btn next hidden" id="processNextBtn" onclick="nextProcessQuestion()">سوال بعدی ➡️</button>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- فوتر اطلاعات سازنده -->
+    <div class="footer">
+        <h3>سازنده: احمد عزیزی پور</h3>
+        <p>آموزگار چندپایه دبستان شهید یزدان پناه</p>
+        <p>شهرستان بهبهان - شهر تشان</p>
+    </div>
+    
+    <!-- عنصر صوتی پنهان -->
+    <audio id="successSound" preload="auto"></audio>
+    
+    <script>
+        // ==================== متغیرهای سراسری ====================
+        let studentName = '';
+        let overallScore = 0;
+        
+        // ==================== مدیریت صفحه ورود ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // بررسی آیا نام دانش‌آموز قبلاً ذخیره شده است
+            const savedName = localStorage.getItem('studentName');
+            if (savedName) {
+                studentName = savedName;
+                startGame();
+            } else {
+                // نمایش صفحه ورود
+                document.getElementById('loginModal').style.display = 'flex';
+            }
+            
+            // اضافه کردن event listener برای دکمه شروع بازی
+            document.getElementById('startGameBtn').addEventListener('click', function() {
+                const nameInput = document.getElementById('studentName').value.trim();
+                if (nameInput) {
+                    studentName = nameInput;
+                    localStorage.setItem('studentName', studentName);
+                    startGame();
+                } else {
+                    alert('لطفاً نام خود را وارد کنید!');
+                }
+            });
+            
+            // امکان فشار دادن دکمه Enter برای شروع بازی
+            document.getElementById('studentName').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('startGameBtn').click();
+                }
+            });
+        });
+        
+        function startGame() {
+            // مخفی کردن صفحه ورود
+            document.getElementById('loginModal').style.display = 'none';
+            
+            // نمایش اطلاعات دانش‌آموز
+            document.getElementById('studentInfo').style.display = 'block';
+            document.getElementById('displayStudentName').textContent = studentName;
+            document.getElementById('overallScore').textContent = toPersianNumber(overallScore);
+            
+            // نمایش منوی اصلی
+            document.getElementById('mainMenu').style.display = 'block';
+        }
+        
+        function updateOverallScore(score) {
+            overallScore += score;
+            document.getElementById('overallScore').textContent = toPersianNumber(overallScore);
+        }
+        
+        // ==================== مدیریت منو ====================
+        function showGame(gameType) {
+            document.getElementById('mainMenu').classList.remove('active');
+            document.querySelectorAll('.game-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const section = document.getElementById(gameType + 'Section');
+            section.classList.add('active');
+            
+            if (!window[gameType + 'Initialized']) {
+                initGame(gameType);
+                window[gameType + 'Initialized'] = true;
+            }
+            
+            if (gameType === 'blocks') startBlocksGame();
+            else if (gameType === 'mental') startMentalGame();
+            else if (gameType === 'dice') startDiceGame();
+            else if (gameType === 'numberline') startNumberLineGame();
+            else if (gameType === 'process') startProcessGame();
+        }
+        
+        function backToMenu() {
+            blocksState = null;
+            mentalState = null;
+            diceState = null;
+            numberlineState = null;
+            processState = null;
+            
+            window.blocksInitialized = false;
+            window.mentalInitialized = false;
+            window.diceInitialized = false;
+            window.numberlineInitialized = false;
+            window.processInitialized = false;
+            
+            document.querySelectorAll('.game-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('mainMenu').classList.add('active');
+        }
+        
+        // ==================== تابع کمکی ====================
+        function toPersianNumber(num) {
+            const persianNumbers = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return num.toString().split('')
+                .map(digit => persianNumbers[parseInt(digit)] || digit)
+                .join('');
+        }
+        
+        function playSuccessSound() {
+            const audio = document.getElementById('successSound');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play().catch(e => console.log('صدای پشتیبانی نمی‌شود'));
+            }
+        }
+        
+        // ==================== بازی چینه‌ها ====================
+        let blocksState = null;
+        
+        const blocksLevels = {
+            1: [
+                { num1: 40, num2: 20, operator: '+' },
+                { num1: 30, num2: 30, operator: '+' },
+                { num1: 70, num2: 20, operator: '-' },
+                { num1: 50, num2: 30, operator: '+' },
+                { num1: 90, num2: 40, operator: '-' }
+            ],
+            2: [
+                { num1: 20, num2: 40, operator: '+' },
+                { num1: 60, num2: 30, operator: '-' },
+                { num1: 50, num2: 20, operator: '+' },
+                { num1: 80, num2: 30, operator: '-' },
+                { num1: 40, num2: 40, operator: '+' }
+            ],
+            3: [
+                { num1: 60, num2: 30, operator: '+' },
+                { num1: 90, num2: 40, operator: '-' },
+                { num1: 70, num2: 20, operator: '+' },
+                { num1: 100, num2: 50, operator: '-' },
+                { num1: 80, num2: 10, operator: '+' }
+            ]
+        };
+        
+        function initGame(gameType) {
+            if (gameType === 'blocks') {
+                document.getElementById('blocksCheckBtn').addEventListener('click', checkBlocksAnswer);
+                document.getElementById('blocksNextBtn').addEventListener('click', nextBlocksQuestion);
+                document.getElementById('blocksAnswer').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') checkBlocksAnswer();
+                });
+                document.getElementById('blocksArea').addEventListener('click', (e) => {
+                    if (e.target.classList.contains('chinhe')) {
+                        handleChinheClick(e);
+                    }
+                });
+            } else if (gameType === 'mental') {
+                document.getElementById('mentalCheckBtn').addEventListener('click', checkMentalAnswer);
+                document.getElementById('mentalNextBtn').addEventListener('click', nextMentalQuestion);
+                document.getElementById('mentalAnswer').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') checkMentalAnswer();
+                });
+            } else if (gameType === 'dice') {
+                document.getElementById('diceCheckBtn').addEventListener('click', checkDiceAnswer);
+                document.getElementById('diceNextBtn').addEventListener('click', nextDiceQuestion);
+                document.getElementById('diceAnswer').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') checkDiceAnswer();
+                });
+            } else if (gameType === 'numberline') {
+                document.getElementById('numberlineCheckBtn').addEventListener('click', checkNumberLineAnswer);
+                document.getElementById('numberlineNextBtn').addEventListener('click', nextNumberLineQuestion);
+                document.getElementById('numberlineAnswer').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') checkNumberLineAnswer();
+                });
+            } else if (gameType === 'process') {
+                document.getElementById('processCheckBtn').addEventListener('click', checkProcessAnswer);
+                document.getElementById('processAnswerInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') checkProcessAnswer();
+                });
+            }
+        }
+        
+        function startBlocksGame() {
+            blocksState = {
+                currentLevel: 1,
+                currentQuestionIndex: 0,
+                score: 0,
+                correctAnswers: 0,
+                totalQuestions: 15,
+                currentQuestion: null,
+                isAnswered: false,
+                selectedCount: 0,
+                firstColorCount: 0,
+                secondColorCount: 0
+            };
+            loadBlocksQuestion();
+        }
+        
+        function loadBlocksQuestion() {
+            const questions = blocksLevels[blocksState.currentLevel];
+            blocksState.currentQuestion = questions[blocksState.currentQuestionIndex % 5];
+            blocksState.isAnswered = false;
+            
+            document.getElementById('blocksLevel').textContent = toPersianNumber(blocksState.currentLevel);
+            document.getElementById('blocksQuestionNum').textContent = 
+                `${toPersianNumber(blocksState.currentQuestionIndex + 1)}/${toPersianNumber(blocksState.totalQuestions)}`;
+            document.getElementById('blocksScore').textContent = toPersianNumber(blocksState.score);
+            
+            const q = blocksState.currentQuestion;
+            document.getElementById('blocksQuestionText').textContent = 
+                `${toPersianNumber(q.num1)} ${q.operator} ${toPersianNumber(q.num2)} = ؟`;
+            
+            const instruction = document.getElementById('blocksInstruction');
+            if (q.operator === '+') {
+                instruction.textContent = `🧮 چینه‌های سبز: ${toPersianNumber(q.num1 / 10)} عدد، چینه‌های نارنجی: ${toPersianNumber(q.num2 / 10)} عدد را انتخاب کنید`;
+            } else {
+                instruction.textContent = `🧮 ابتدا ${toPersianNumber(q.num1 / 10)} چینه انتخاب کنید، سپس روی ${toPersianNumber(q.num2 / 10)} چینه کلیک کنید تا خط بخورد`;
+            }
+            
+            blocksState.selectedCount = 0;
+            blocksState.firstColorCount = q.num1 / 10;
+            blocksState.secondColorCount = q.num2 / 10;
+            
+            buildBlocksLayout();
+            resetBlocksAnswerArea();
+        }
+        
+        function buildBlocksLayout() {
+            const blocksArea = document.getElementById('blocksArea');
+            const q = blocksState.currentQuestion;
+            
+            blocksArea.innerHTML = '';
+            
+            if (q.operator === '+') {
+                blocksArea.innerHTML = `
+                    <div class="block-section">
+                        <h3>چینه‌های موجود (کلیک کنید)</h3>
+                        <div class="available-blocks" id="availableBlocks"></div>
+                    </div>
+                    <div class="block-section result">
+                        <h3>نتیجه (چینه‌های انتخابی)</h3>
+                        <div class="selected-blocks" id="resultBlocks"></div>
+                    </div>
+                `;
+                
+                const availableSection = document.getElementById('availableBlocks');
+                const neededGreen = q.num1 / 10;
+                const neededOrange = q.num2 / 10;
+                
+                const greenContainer1 = document.createElement('div');
+                greenContainer1.style.display = 'flex';
+                greenContainer1.style.justifyContent = 'center';
+                greenContainer1.style.marginBottom = '5px';
+                
+                const greenContainer2 = document.createElement('div');
+                greenContainer2.style.display = 'flex';
+                greenContainer2.style.justifyContent = 'center';
+                
+                for (let i = 0; i < 10; i++) {
+                    const chinhe = createChinhe('green', 'available', i);
+                    if (i < 5) {
+                        greenContainer1.appendChild(chinhe);
+                    } else {
+                        greenContainer2.appendChild(chinhe);
+                    }
+                }
+                
+                const orangeContainer1 = document.createElement('div');
+                orangeContainer1.style.display = 'flex';
+                orangeContainer1.style.justifyContent = 'center';
+                orangeContainer1.style.marginBottom = '5px';
+                orangeContainer1.style.marginTop = '10px';
+                
+                const orangeContainer2 = document.createElement('div');
+                orangeContainer2.style.display = 'flex';
+                orangeContainer2.style.justifyContent = 'center';
+                
+                for (let i = 0; i < 10; i++) {
+                    const chinhe = createChinhe('orange', 'available', i + 10);
+                    chinhe.textContent = '۱۰';
+                    if (i < 5) {
+                        orangeContainer1.appendChild(chinhe);
+                    } else {
+                        orangeContainer2.appendChild(chinhe);
+                    }
+                }
+                
+                availableSection.appendChild(greenContainer1);
+                availableSection.appendChild(greenContainer2);
+                availableSection.appendChild(orangeContainer1);
+                availableSection.appendChild(orangeContainer2);
+                
+            } else {
+                blocksArea.innerHTML = `
+                    <div class="block-section">
+                        <h3>انتخاب ${toPersianNumber(q.num1 / 10)} چینه برای عدد اول</h3>
+                        <div class="available-blocks" id="availableBlocks"></div>
+                    </div>
+                    <div class="block-section result">
+                        <h3>نتیجه (روی ${toPersianNumber(q.num2 / 10)} چینه کلیک کنید تا خط بخورد)</h3>
+                        <div class="selected-blocks" id="resultBlocks"></div>
+                    </div>
+                `;
+                
+                const availableSection = document.getElementById('availableBlocks');
+                for (let i = 0; i < 10; i++) {
+                    availableSection.appendChild(createChinhe('green', 'available', i));
+                }
+            }
+        }
+        
+        function createChinhe(color, type, index) {
+            const chinhe = document.createElement('div');
+            chinhe.className = `chinhe ${color}`;
+            chinhe.textContent = '۱۰';
+            chinhe.dataset.type = type;
+            chinhe.dataset.index = index;
+            chinhe.dataset.crossed = 'false';
+            chinhe.dataset.originalColor = color;
+            return chinhe;
+        }
+        
+        function handleChinheClick(e) {
+            if (blocksState.isAnswered) return;
+            
+            const chinhe = e.target;
+            const q = blocksState.currentQuestion;
+            
+            if (q.operator === '+') {
+                handleAdditionChinhe(chinhe);
+            } else {
+                handleSubtractionChinhe(chinhe);
+            }
+        }
+        
+        function handleAdditionChinhe(chinhe) {
+            const selectedArea = document.getElementById('resultBlocks');
+            const availableArea = document.getElementById('availableBlocks');
+            const q = blocksState.currentQuestion;
+            
+            const neededGreen = q.num1 / 10;
+            const neededOrange = q.num2 / 10;
+            
+            const currentGreen = selectedArea.querySelectorAll('.result-green').length;
+            const currentOrange = selectedArea.querySelectorAll('.result-orange').length;
+            
+            if (chinhe.parentElement.closest('#resultBlocks')) {
+                chinhe.remove();
+                const originalColor = chinhe.dataset.originalColor;
+                if (originalColor === 'green') {
+                    chinhe.className = 'chinhe green available';
+                } else {
+                    chinhe.className = 'chinhe orange available';
+                }
+                availableArea.appendChild(chinhe);
+                return;
+            }
+            
+            if (chinhe.dataset.originalColor === 'green') {
+                if (currentGreen >= neededGreen) {
+                    showBlocksMessage(`فقط ${neededGreen} چینه سبز می‌توانید انتخاب کنید`);
+                    return;
+                }
+                chinhe.remove();
+                chinhe.className = 'chinhe result-green result';
+                selectedArea.appendChild(chinhe);
+            } else {
+                if (currentOrange >= neededOrange) {
+                    showBlocksMessage(`فقط ${neededOrange} چینه نارنجی می‌توانید انتخاب کنید`);
+                    return;
+                }
+                chinhe.remove();
+                chinhe.className = 'chinhe result-orange result';
+                selectedArea.appendChild(chinhe);
+            }
+        }
+        
+        function handleSubtractionChinhe(chinhe) {
+            const selectedArea = document.getElementById('resultBlocks');
+            const q = blocksState.currentQuestion;
+            
+            const type = chinhe.dataset.type;
+            
+            if (type === 'available') {
+                const maxAllowed = q.num1 / 10;
+                if (selectedArea.children.length >= maxAllowed) {
+                    showBlocksMessage(`حداکثر ${maxAllowed} چینه می‌توانید انتخاب کنید`);
+                    return;
+                }
+                const newChinhe = createChinhe('green', 'result', Date.now());
+                selectedArea.appendChild(newChinhe);
+                chinhe.classList.add('disabled');
+            } else if (type === 'result') {
+                const isCrossed = chinhe.dataset.crossed === 'true';
+                const maxCross = q.num2 / 10;
+                if (!isCrossed && selectedArea.querySelectorAll('[data-crossed="true"]').length >= maxCross) {
+                    showBlocksMessage(`حداکثر ${maxCross} چینه می‌توانید خط بزنید`);
+                    return;
+                }
+                chinhe.dataset.crossed = isCrossed ? 'false' : 'true';
+                chinhe.classList.toggle('crossed', !isCrossed);
+            }
+        }
+        
+        function showBlocksMessage(text) {
+            const feedback = document.getElementById('blocksFeedback');
+            feedback.className = 'feedback';
+            feedback.textContent = text;
+            setTimeout(() => {
+                if (!blocksState.isAnswered) feedback.textContent = '';
+            }, 2000);
+        }
+        
+        function resetBlocksAnswerArea() {
+            document.getElementById('blocksNextBtn').style.display = 'none';
+            document.getElementById('blocksCheckBtn').style.display = 'inline-block';
+            document.getElementById('blocksCheckBtn').disabled = false;
+            document.getElementById('blocksFeedback').textContent = '';
+            document.getElementById('blocksExplanation').style.display = 'none';
+            document.getElementById('blocksAnswer').value = '';
+        }
+        
+        function checkBlocksAnswer() {
+            const finalAnswer = parseInt(document.getElementById('blocksAnswer').value) || 0;
+            const q = blocksState.currentQuestion;
+            const correctAnswer = q.operator === '+' ? (q.num1 + q.num2) : (q.num1 - q.num2);
+            
+            let isCorrect = false;
+            
+            if (q.operator === '+') {
+                const selectedArea = document.getElementById('resultBlocks');
+                const selectedGreen = selectedArea.querySelectorAll('.result-green').length;
+                const selectedOrange = selectedArea.querySelectorAll('.result-orange').length;
+                const neededGreen = q.num1 / 10;
+                const neededOrange = q.num2 / 10;
+                
+                isCorrect = finalAnswer === correctAnswer && 
+                           selectedGreen === neededGreen && 
+                           selectedOrange === neededOrange;
+            } else {
+                const selectedCount = document.getElementById('resultBlocks').children.length;
+                const crossedCount = document.querySelectorAll('#resultBlocks .crossed').length;
+                isCorrect = finalAnswer === correctAnswer && 
+                           selectedCount === q.num1 / 10 && 
+                           crossedCount === q.num2 / 10;
+            }
+            
+            const feedback = document.getElementById('blocksFeedback');
+            if (isCorrect) {
+                const messages = [
+                    `آفرین ${studentName}! خیلی عالی بود!`,
+                    `${studentName} جان درست جواب دادی!`,
+                    `عالی ${studentName}! ادامه بده!`,
+                    `تبریک ${studentName}! پاسخ درست بود!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                feedback.className = 'feedback correct success-animation bounce-animation';
+                feedback.textContent = randomMessage;
+                blocksState.score += 10;
+                blocksState.correctAnswers++;
+                updateOverallScore(10);
+                document.getElementById('blocksScore').textContent = toPersianNumber(blocksState.score);
+                
+                document.getElementById('blocksExplanation').textContent = 
+                    `${toPersianNumber(q.num1)} ${q.operator} ${toPersianNumber(q.num2)} = ${toPersianNumber(correctAnswer)} 🎉`;
+                document.getElementById('blocksExplanation').style.display = 'block';
+                
+                playSuccessSound();
+            } else {
+                const messages = [
+                    `اشکال نداره ${studentName}، دوباره امتحان کن!`,
+                    `نزدیک بود ${studentName}! دوباره تلاش کن.`,
+                    `نه ${studentName} عزیز، جواب درست ${toPersianNumber(correctAnswer)} است`,
+                    `اشتباه شد ${studentName}، یک بار دیگه امتحان کن!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                feedback.className = 'feedback wrong';
+                feedback.textContent = randomMessage;
+            }
+            
+            blocksState.isAnswered = true;
+            document.getElementById('blocksCheckBtn').style.display = 'none';
+            document.getElementById('blocksNextBtn').style.display = 'inline-block';
+        }
+        
+        function nextBlocksQuestion() {
+            if (blocksState.currentQuestionIndex + 1 >= blocksState.totalQuestions) {
+                showCompletion('چینه‌ها', blocksState.score, blocksState.correctAnswers);
+                return;
+            }
+            
+            blocksState.currentQuestionIndex++;
+            if (blocksState.currentQuestionIndex % 5 === 0) {
+                blocksState.currentLevel = Math.min(3, blocksState.currentLevel + 1);
+            }
+            
+            loadBlocksQuestion();
+        }
+        
+        // ==================== بازی ذهنی ====================
+        let mentalState = null;
+        
+        const mentalLevels = {
+            1: [
+                { num1: 20, num2: 10, operator: '+' }, { num1: 30, num2: 20, operator: '-' },
+                { num1: 40, num2: 30, operator: '+' }, { num1: 60, num2: 20, operator: '-' },
+                { num1: 50, num2: 30, operator: '+' }
+            ],
+            2: [
+                { num1: 30, num2: 30, operator: '+' }, { num1: 50, num2: 20, operator: '-' },
+                { num1: 60, num2: 30, operator: '+' }, { num1: 70, num2: 30, operator: '-' },
+                { num1: 80, num2: 20, operator: '+' }
+            ],
+            3: [
+                { num1: 70, num2: 20, operator: '+' }, { num1: 90, num2: 30, operator: '-' },
+                { num1: 60, num2: 40, operator: '+' }, { num1: 80, num2: 50, operator: '-' },
+                { num1: 90, num2: 10, operator: '+' }
+            ]
+        };
+        
+        function startMentalGame() {
+            mentalState = {
+                currentLevel: 1,
+                currentQuestionIndex: 0,
+                score: 0,
+                correctAnswers: 0,
+                totalQuestions: 15,
+                currentQuestion: null,
+                isAnswered: false
+            };
+            loadMentalQuestion();
+        }
+        
+        function loadMentalQuestion() {
+            const questions = mentalLevels[mentalState.currentLevel];
+            mentalState.currentQuestion = questions[mentalState.currentQuestionIndex % 5];
+            mentalState.isAnswered = false;
+            
+            document.getElementById('mentalLevel').textContent = toPersianNumber(mentalState.currentLevel);
+            document.getElementById('mentalQuestionNum').textContent = 
+                `${toPersianNumber(mentalState.currentQuestionIndex + 1)}/${toPersianNumber(mentalState.totalQuestions)}`;
+            document.getElementById('mentalScore').textContent = toPersianNumber(mentalState.score);
+            
+            const q = mentalState.currentQuestion;
+            document.getElementById('mentalQuestionText').textContent = 
+                `${toPersianNumber(q.num1)} ${q.operator} ${toPersianNumber(q.num2)} = ؟`;
+            
+            resetMentalAnswerArea();
+        }
+        
+        function resetMentalAnswerArea() {
+            document.getElementById('mentalNextBtn').style.display = 'none';
+            document.getElementById('mentalFeedback').textContent = '';
+            document.getElementById('mentalExplanation').style.display = 'none';
+            document.getElementById('mentalAnswer').value = '';
+            document.getElementById('mentalAnswer').disabled = false;
+            document.getElementById('mentalCheckBtn').disabled = false;
+        }
+        
+        function checkMentalAnswer() {
+            const finalAnswer = parseInt(document.getElementById('mentalAnswer').value) || 0;
+            const q = mentalState.currentQuestion;
+            const correctAnswer = q.operator === '+' ? (q.num1 + q.num2) : (q.num1 - q.num2);
+            
+            const feedback = document.getElementById('mentalFeedback');
+            if (finalAnswer === correctAnswer) {
+                const messages = [
+                    `آفرین ${studentName}! خیلی عالی بود!`,
+                    `${studentName} جان درست جواب دادی!`,
+                    `عالی ${studentName}! ادامه بده!`,
+                    `تبریک ${studentName}! پاسخ درست بود!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                feedback.className = 'feedback correct success-animation bounce-animation';
+                feedback.textContent = randomMessage;
+                mentalState.score += 10;
+                mentalState.correctAnswers++;
+                updateOverallScore(10);
+                document.getElementById('mentalScore').textContent = toPersianNumber(mentalState.score);
+                
+                document.getElementById('mentalExplanation').textContent = 
+                    `${toPersianNumber(q.num1)} ${q.operator} ${toPersianNumber(q.num2)} = ${toPersianNumber(correctAnswer)} 🎉`;
+                document.getElementById('mentalExplanation').style.display = 'block';
+                
+                playSuccessSound();
+            } else {
+                const messages = [
+                    `اشکال نداره ${studentName}، دوباره امتحان کن!`,
+                    `نزدیک بود ${studentName}! دوباره تلاش کن.`,
+                    `نه ${studentName} عزیز، جواب درست ${toPersianNumber(correctAnswer)} است`,
+                    `اشتباه شد ${studentName}، یک بار دیگه امتحان کن!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                feedback.className = 'feedback wrong';
+                feedback.textContent = randomMessage;
+            }
+            
+            mentalState.isAnswered = true;
+            document.getElementById('mentalAnswer').disabled = true;
+            document.getElementById('mentalCheckBtn').disabled = true;
+            document.getElementById('mentalNextBtn').style.display = 'inline-block';
+        }
+        
+        function nextMentalQuestion() {
+            if (mentalState.currentQuestionIndex + 1 >= mentalState.totalQuestions) {
+                showCompletion('ذهنی', mentalState.score, mentalState.correctAnswers);
+                return;
+            }
+            
+            mentalState.currentQuestionIndex++;
+            if (mentalState.currentQuestionIndex % 5 === 0) {
+                mentalState.currentLevel = Math.min(3, mentalState.currentLevel + 1);
+            }
+            
+            loadMentalQuestion();
+        }
+        
+        // ==================== بازی تاس ====================
+        let diceState = null;
+        
+        const diceDots = {
+            1: [{top: '50%', left: '50%', transform: 'translate(-50%, -50%)'}],
+            2: [
+                {top: '25%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '75%', left: '75%', transform: 'translate(-50%, -50%)'}
+            ],
+            3: [
+                {top: '25%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '50%', left: '50%', transform: 'translate(-50%, -50%)'},
+                {top: '75%', left: '75%', transform: 'translate(-50%, -50%)'}
+            ],
+            4: [
+                {top: '25%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '25%', left: '75%', transform: 'translate(-50%, -50%)'},
+                {top: '75%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '75%', left: '75%', transform: 'translate(-50%, -50%)'}
+            ],
+            5: [
+                {top: '25%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '25%', left: '75%', transform: 'translate(-50%, -50%)'},
+                {top: '50%', left: '50%', transform: 'translate(-50%, -50%)'},
+                {top: '75%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '75%', left: '75%', transform: 'translate(-50%, -50%)'}
+            ],
+            6: [
+                {top: '25%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '25%', left: '75%', transform: 'translate(-50%, -50%)'},
+                {top: '50%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '50%', left: '75%', transform: 'translate(-50%, -50%)'},
+                {top: '75%', left: '25%', transform: 'translate(-50%, -50%)'},
+                {top: '75%', left: '75%', transform: 'translate(-50%, -50%)'}
+            ]
+        };
+        
+        function startDiceGame() {
+            diceState = {
+                score: 0,
+                currentDice1: 0,
+                currentDice2: 0,
+                operation: '+',
+                isAnswered: false,
+                actualLeftDice: 0,
+                actualRightDice: 0
+            };
+            document.getElementById('diceScore').textContent = '۰';
+            generateDiceQuestion();
+        }
+        
+        function generateDiceQuestion() {
+            diceState.operation = Math.random() > 0.5 ? '+' : '-';
+            diceState.currentDice1 = Math.floor(Math.random() * 6) + 1;
+            diceState.currentDice2 = Math.floor(Math.random() * 6) + 1;
+            diceState.isAnswered = false;
+            
+            renderDice();
+            
+            document.getElementById('diceAnswer').value = '';
+            document.getElementById('diceFeedback').textContent = '';
+            document.getElementById('diceFeedback').className = 'feedback';
+            document.getElementById('diceCheckBtn').style.display = 'inline-block';
+            document.getElementById('diceNextBtn').style.display = 'none';
+        }
+        
+        function renderDice() {
+            const dice1 = document.getElementById('dice1');
+            const dice2 = document.getElementById('dice2');
+            const operatorEl = document.getElementById('diceOperator');
+            
+            operatorEl.textContent = diceState.operation;
+            
+            let leftDice, rightDice;
+            if (diceState.operation === '-' && diceState.currentDice1 > diceState.currentDice2) {
+                leftDice = diceState.currentDice2;
+                rightDice = diceState.currentDice1;
+            } else {
+                leftDice = diceState.currentDice1;
+                rightDice = diceState.currentDice2;
+            }
+            
+            diceState.actualLeftDice = leftDice;
+            diceState.actualRightDice = rightDice;
+            
+            dice1.innerHTML = '';
+            diceDots[leftDice].forEach(dot => {
+                const dotEl = document.createElement('div');
+                dotEl.className = 'dice-dot';
+                Object.assign(dotEl.style, dot);
+                dice1.appendChild(dotEl);
+            });
+            
+            dice2.innerHTML = '';
+            diceDots[rightDice].forEach(dot => {
+                const dotEl = document.createElement('div');
+                dotEl.className = 'dice-dot';
+                Object.assign(dotEl.style, dot);
+                dice2.appendChild(dotEl);
+            });
+            
+            dice1.style.animation = 'diceRoll 0.5s ease-out';
+            dice2.style.animation = 'diceRoll 0.5s ease-out';
+        }
+        
+        function checkDiceAnswer() {
+            if (diceState.isAnswered) return;
+            
+            const userAnswer = parseInt(document.getElementById('diceAnswer').value) || 0;
+            const leftDice = diceState.actualLeftDice;
+            const rightDice = diceState.actualRightDice;
+            
+            const correctAnswer = diceState.operation === '+' ? 
+                leftDice + rightDice : 
+                rightDice - leftDice;
+            
+            const feedback = document.getElementById('diceFeedback');
+            
+            if (userAnswer === correctAnswer) {
+                const messages = [
+                    `آفرین ${studentName}! خیلی عالی بود!`,
+                    `${studentName} جان درست جواب دادی!`,
+                    `عالی ${studentName}! ادامه بده!`,
+                    `تبریک ${studentName}! پاسخ درست بود!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                feedback.className = 'feedback correct success-animation bounce-animation';
+                feedback.textContent = randomMessage;
+                diceState.score += 10;
+                updateOverallScore(10);
+                document.getElementById('diceScore').textContent = toPersianNumber(diceState.score);
+                
+                playSuccessSound();
+            } else {
+                const messages = [
+                    `اشکال نداره ${studentName}، دوباره امتحان کن!`,
+                    `نزدیک بود ${studentName}! دوباره تلاش کن.`,
+                    `نه ${studentName} عزیز، جواب درست ${toPersianNumber(correctAnswer)} است`,
+                    `اشتباه شد ${studentName}، یک بار دیگه امتحان کن!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                feedback.className = 'feedback wrong';
+                feedback.textContent = randomMessage;
+            }
+            
+            diceState.isAnswered = true;
+            document.getElementById('diceCheckBtn').style.display = 'none';
+            document.getElementById('diceNextBtn').style.display = 'inline-block';
+        }
+        
+        function nextDiceQuestion() {
+            generateDiceQuestion();
+        }
+        
+        // ==================== بازی محور اعداد (بهبود یافته) ====================
+        let numberlineState = null;
+        
+        function startNumberLineGame() {
+            numberlineState = {
+                score: 0,
+                currentPosition: 0,
+                firstNumber: 0,
+                secondNumber: 0,
+                operation: '+',
+                currentStep: 1,
+                trails: [],
+                isCompleted: false,
+                currentQuestionIndex: 0,
+                totalQuestions: 15,
+                correctAnswers: 0
+            };
+            document.getElementById('numberlineScore').textContent = '۰';
+            generateNumberLineProblem();
+        }
+        
+        function generateNumberLineProblem() {
+            // انتخاب تصادفی جمع یا تفریق
+            numberlineState.operation = Math.random() > 0.5 ? '+' : '-';
+            
+            if (numberlineState.operation === '+') {
+                // جمع - اعداد ۱۰تایی بین ۱۰ تا ۸۰
+                numberlineState.firstNumber = Math.floor(Math.random() * 8 + 1) * 10;
+                numberlineState.secondNumber = Math.floor(Math.random() * (10 - numberlineState.firstNumber/10)) * 10;
+            } else {
+                // تفریق - عدد اول بزرگتر از عدد دوم
+                numberlineState.firstNumber = Math.floor(Math.random() * 9 + 2) * 10;
+                numberlineState.secondNumber = Math.floor(Math.random() * (numberlineState.firstNumber/10 - 1) + 1) * 10;
+            }
+            
+            // به روزرسانی نمایش سوال
+            document.getElementById('numberlineQuestion').textContent = 
+                `${numberlineState.firstNumber} ${numberlineState.operation} ${numberlineState.secondNumber} = ؟`;
+                
+            // بازنشانی مراحل
+            numberlineState.currentStep = 1;
+            numberlineState.currentPosition = 0;
+            numberlineState.isCompleted = false;
+            
+            // پاک کردن تمام ردها
+            numberlineState.trails.forEach(trail => {
+                if (trail.parentNode) {
+                    trail.parentNode.removeChild(trail);
+                }
+            });
+            numberlineState.trails = [];
+            
+            updateStepIndicator();
+            drawNumberLine();
+            addTargetMarkers();
+            updateDisplay();
+            
+            // پنهان کردن دکمه سوال بعدی
+            document.getElementById('numberlineNextBtn').style.display = 'none';
+            document.getElementById('numberlineCheckBtn').style.display = 'inline-block';
+            document.getElementById('numberlineAnswer').value = '';
+            document.getElementById('numberlineFeedback').textContent = '';
+        }
+        
+        function drawNumberLine() {
+            const numberLine = document.getElementById('numberLine');
+            
+            // پاک کردن محور قبلی
+            numberLine.innerHTML = '<div class="line"></div>';
+            
+            // اضافه کردن نشانگر موقعیت
+            const positionIndicator = document.createElement('div');
+            positionIndicator.className = 'position-indicator';
+            positionIndicator.id = 'positionIndicator';
+            numberLine.appendChild(positionIndicator);
+            
+            // اضافه کردن نشانگرهای اعداد (۱۰تایی)
+            for (let i = 0; i <= 100; i += 10) {
+                const mark = document.createElement('div');
+                mark.className = 'number-mark';
+                mark.style.left = (i / 100 * 100) + '%';
+                mark.textContent = i;
+                numberLine.appendChild(mark);
+            }
+            
+            // اضافه کردن مکان‌نما
+            const markerContainer = document.createElement('div');
+            markerContainer.className = 'marker-container';
+            markerContainer.id = 'markerContainer';
+            markerContainer.innerHTML = '<div class="marker">•</div>';
+            numberLine.appendChild(markerContainer);
+            
+            // به روزرسانی موقعیت اولیه
+            updateMarkerPosition();
+        }
+        
+        function addTargetMarkers() {
+            const numberLine = document.getElementById('numberLine');
+            
+            // پاک کردن نشانگرهای قبلی
+            document.querySelectorAll('.target-marker').forEach(marker => {
+                marker.remove();
+            });
+            
+            if (numberlineState.operation === '+') {
+                // برای جمع: نشانگر عدد اول و نتیجه
+                const firstMarker = document.createElement('div');
+                firstMarker.className = 'target-marker';
+                firstMarker.style.left = (numberlineState.firstNumber / 100 * 100) + '%';
+                firstMarker.textContent = numberlineState.firstNumber;
+                firstMarker.title = `عدد اول: ${numberlineState.firstNumber}`;
+                numberLine.appendChild(firstMarker);
+                
+                const resultMarker = document.createElement('div');
+                resultMarker.className = 'target-marker';
+                resultMarker.style.left = ((numberlineState.firstNumber + numberlineState.secondNumber) / 100 * 100) + '%';
+                resultMarker.textContent = numberlineState.firstNumber + numberlineState.secondNumber;
+                resultMarker.title = `نتیجه: ${numberlineState.firstNumber + numberlineState.secondNumber}`;
+                numberLine.appendChild(resultMarker);
+            } else {
+                // برای تفریق: نشانگر عدد اول و نتیجه
+                const firstMarker = document.createElement('div');
+                firstMarker.className = 'target-marker';
+                firstMarker.style.left = (numberlineState.firstNumber / 100 * 100) + '%';
+                firstMarker.textContent = numberlineState.firstNumber;
+                firstMarker.title = `عدد اول: ${numberlineState.firstNumber}`;
+                numberLine.appendChild(firstMarker);
+                
+                const resultMarker = document.createElement('div');
+                resultMarker.className = 'target-marker';
+                resultMarker.style.left = ((numberlineState.firstNumber - numberlineState.secondNumber) / 100 * 100) + '%';
+                resultMarker.textContent = numberlineState.firstNumber - numberlineState.secondNumber;
+                resultMarker.title = `نتیجه: ${numberlineState.firstNumber - numberlineState.secondNumber}`;
+                numberLine.appendChild(resultMarker);
+            }
+        }
+        
+        function movePlayer(steps) {
+            if (numberlineState.isCompleted) return;
+            
+            // فقط حرکت ۱۰تایی مجاز است
+            if (Math.abs(steps) !== 10) return;
+            
+            const newPosition = numberlineState.currentPosition + steps;
+            
+            // محدود کردن موقعیت به بازه 0 تا 100
+            if (newPosition >= 0 && newPosition <= 100) {
+                const oldPosition = numberlineState.currentPosition;
+                numberlineState.currentPosition = newPosition;
+                
+                // رسم رد حرکت
+                drawTrail(oldPosition, newPosition);
+                
+                // به روزرسانی نمایش
+                updateMarkerPosition();
+                updateStepProgress();
+                updateDisplay();
+            }
+        }
+        
+        function drawTrail(from, to) {
+            if (from === to) return;
+            
+            const numberLine = document.getElementById('numberLine');
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            
+            // تعیین رنگ رد بر اساس مرحله و نوع عملیات
+            if (numberlineState.operation === '+') {
+                if (numberlineState.currentStep === 1) {
+                    trail.classList.add('first-move');
+                } else {
+                    trail.classList.add('second-move');
+                }
+            } else {
+                trail.classList.add('subtract-move');
+            }
+            
+            // محاسبه موقعیت و اندازه رد
+            const startPercent = (Math.min(from, to) / 100) * 100;
+            const widthPercent = (Math.abs(to - from) / 100) * 100;
+            
+            trail.style.left = startPercent + '%';
+            trail.style.width = widthPercent + '%';
+            
+            numberLine.appendChild(trail);
+            numberlineState.trails.push(trail);
+        }
+        
+        function updateMarkerPosition() {
+            const markerContainer = document.getElementById('markerContainer');
+            if (markerContainer) {
+                markerContainer.style.left = (numberlineState.currentPosition / 100) * 100 + '%';
+            }
+            
+            const positionIndicator = document.getElementById('positionIndicator');
+            if (positionIndicator) {
+                positionIndicator.textContent = `موقعیت: ${numberlineState.currentPosition}`;
+            }
+        }
+        
+        function updateStepProgress() {
+            if (numberlineState.operation === '+') {
+                // برای جمع
+                if (numberlineState.currentStep === 1 && numberlineState.currentPosition >= numberlineState.firstNumber) {
+                    numberlineState.currentStep = 2;
+                    updateStepIndicator();
+                } else if (numberlineState.currentStep === 2 && numberlineState.currentPosition >= (numberlineState.firstNumber + numberlineState.secondNumber)) {
+                    numberlineState.currentStep = 3;
+                    numberlineState.isCompleted = true;
+                    updateStepIndicator();
+                }
+            } else {
+                // برای تفریق
+                if (numberlineState.currentStep === 1 && numberlineState.currentPosition >= numberlineState.firstNumber) {
+                    numberlineState.currentStep = 2;
+                    updateStepIndicator();
+                } else if (numberlineState.currentStep === 2 && numberlineState.currentPosition <= (numberlineState.firstNumber - numberlineState.secondNumber)) {
+                    numberlineState.currentStep = 3;
+                    numberlineState.isCompleted = true;
+                    updateStepIndicator();
+                }
+            }
+        }
+        
+        function updateStepIndicator() {
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                
+                if (index + 1 < numberlineState.currentStep) {
+                    step.classList.add('completed');
+                } else if (index + 1 === numberlineState.currentStep) {
+                    step.classList.add('active');
+                }
+            });
+            
+            // به روزرسانی متن مراحل
+            if (numberlineState.operation === '+') {
+                document.getElementById('step1').textContent = `شروع (۰)`;
+                document.getElementById('step2').textContent = `عدد اول (${numberlineState.firstNumber})`;
+                document.getElementById('step3').textContent = `عدد دوم (${numberlineState.firstNumber + numberlineState.secondNumber})`;
+            } else {
+                document.getElementById('step1').textContent = `شروع (۰)`;
+                document.getElementById('step2').textContent = `عدد اول (${numberlineState.firstNumber})`;
+                document.getElementById('step3').textContent = `عدد دوم (${numberlineState.firstNumber - numberlineState.secondNumber})`;
+            }
+        }
+        
+        function updateDisplay() {
+            const instruction = document.getElementById('numberlineInstruction');
+            
+            if (numberlineState.operation === '+') {
+                if (numberlineState.currentStep === 1) {
+                    instruction.textContent = `با رنگ سبز تا عدد ${numberlineState.firstNumber} حرکت کنید (۱۰تا ۱۰تا)`;
+                } else if (numberlineState.currentStep === 2) {
+                    instruction.textContent = `با رنگ زرد تا عدد ${numberlineState.firstNumber + numberlineState.secondNumber} حرکت کنید (۱۰تا ۱۰تا)`;
+                } else {
+                    instruction.textContent = "آفرین! شما به جواب درست رسیدید!";
+                }
+            } else {
+                if (numberlineState.currentStep === 1) {
+                    instruction.textContent = `با رنگ سبز تا عدد ${numberlineState.firstNumber} حرکت کنید (۱۰تا ۱۰تا)`;
+                } else if (numberlineState.currentStep === 2) {
+                    instruction.textContent = `با رنگ قرمز به عقب برگردید تا به عدد ${numberlineState.firstNumber - numberlineState.secondNumber} برسید (۱۰تا ۱۰تا)`;
+                } else {
+                    instruction.textContent = "آفرین! شما به جواب درست رسیدید!";
+                }
+            }
+        }
+        
+        function checkNumberLineAnswer() {
+            const userAnswer = parseInt(document.getElementById('numberlineAnswer').value) || 0;
+            const correctAnswer = numberlineState.operation === '+' ? 
+                numberlineState.firstNumber + numberlineState.secondNumber : 
+                numberlineState.firstNumber - numberlineState.secondNumber;
+                
+            const isCorrect = userAnswer === correctAnswer;
+            
+            if (isCorrect) {
+                const messages = [
+                    `آفرین ${studentName}! خیلی عالی بود!`,
+                    `${studentName} جان درست جواب دادی!`,
+                    `عالی ${studentName}! ادامه بده!`,
+                    `تبریک ${studentName}! پاسخ درست بود!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                showNumberLineFeedback(isCorrect, randomMessage);
+                numberlineState.score += 10;
+                numberlineState.correctAnswers++;
+                updateOverallScore(10);
+                document.getElementById('numberlineScore').textContent = toPersianNumber(numberlineState.score);
+                playSuccessSound();
+            } else {
+                const messages = [
+                    `اشکال نداره ${studentName}، دوباره امتحان کن!`,
+                    `نزدیک بود ${studentName}! دوباره تلاش کن.`,
+                    `نه ${studentName} عزیز، جواب درست ${toPersianNumber(correctAnswer)} است`,
+                    `اشتباه شد ${studentName}، یک بار دیگه امتحان کن!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                showNumberLineFeedback(isCorrect, randomMessage);
+            }
+            
+            // نمایش دکمه سوال بعدی
+            document.getElementById('numberlineNextBtn').style.display = 'inline-block';
+            document.getElementById('numberlineCheckBtn').style.display = 'none';
+        }
+        
+        function showNumberLineFeedback(isCorrect, message) {
+            const feedback = document.getElementById('numberlineFeedback');
+                
+            if (isCorrect) {
+                feedback.textContent = message;
+                feedback.className = 'feedback correct success-animation bounce-animation';
+            } else {
+                feedback.textContent = message;
+                feedback.className = 'feedback wrong';
+            }
+        }
+        
+        function nextNumberLineQuestion() {
+            if (numberlineState.currentQuestionIndex + 1 >= numberlineState.totalQuestions) {
+                showCompletion('محور اعداد', numberlineState.score, numberlineState.correctAnswers);
+                return;
+            }
+            
+            numberlineState.currentQuestionIndex++;
+            generateNumberLineProblem();
+        }
+        
+        // ==================== بازی فرآیندی (نردبان اعداد) ====================
+        let processState = null;
+
+        function startProcessGame() {
+            processState = {
+                currentLevel: 'single-add',
+                currentQuestionIndex: 0,
+                score: 0,
+                correctAnswers: 0,
+                totalQuestions: 15,
+                currentAnswer: 0,
+                currentOperator: '+',
+                isAnswered: false
+            };
+            
+            document.getElementById('processScore').textContent = '۰';
+            document.getElementById('processLevel').textContent = '۱';
+            document.getElementById('processQuestionNum').textContent = '۱/۱۵';
+            
+            document.getElementById('processProblemArea').innerHTML = '<p style="font-size: 20px; color: #666;">یک سطح رو انتخاب کن و «مسئله جدید» رو بزن!</p>';
+            document.getElementById('processInputArea').classList.add('hidden');
+            document.getElementById('processNextBtn').classList.add('hidden');
+            document.getElementById('processFeedback').textContent = '';
+            document.getElementById('processHintBox').classList.add('hidden');
+        }
+
+        function setProcessLevel(level) {
+            processState.currentLevel = level;
+            
+            document.querySelectorAll('.process-level-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('processProblemArea').innerHTML = '<p style="font-size: 20px; color: #666;">حالا دکمه «مسئله جدید» رو بزن!</p>';
+            document.getElementById('processInputArea').classList.add('hidden');
+            document.getElementById('processCheckBtn').classList.add('hidden');
+            document.getElementById('processFeedback').textContent = '';
+            document.getElementById('processHintBox').classList.add('hidden');
+            document.getElementById('processAnswerInput').value = '';
+            document.getElementById('processNextBtn').classList.add('hidden');
+        }
+
+        function newProcessProblem() {
+            let num1, num2, problemHTML;
+            const operator = processState.currentLevel.includes('add') ? '+' : '−';
+            processState.currentOperator = operator;
+            processState.isAnswered = false;
+            
+            if (processState.currentLevel === 'single-add') {
+                num1 = Math.floor(Math.random() * 9) + 1;
+                num2 = Math.floor(Math.random() * 9) + 1;
+                processState.currentAnswer = num1 + num2;
+                
+                problemHTML = `
+                    <div class="process-vertical-sum">
+                        ${toPersianNumber(num1)}<br>
+                        ${operator} ${toPersianNumber(num2)}<br>
+                        <div class="process-line"></div>
+                        ؟
+                    </div>
+                    <div class="process-hint-box">
+                        📌 ${toPersianNumber(num1)} ${operator} ${toPersianNumber(num2)} = ؟<br>
+                        ${processState.currentAnswer >= 10 ? '<small>اگر دو رقمی شد، مثلاً ۱۳ = ۳ و ۱ ده!</small>' : ''}
+                    </div>
+                `;
+            } 
+            else if (processState.currentLevel === 'single-subtract') {
+                num1 = Math.floor(Math.random() * 9) + 1;
+                num2 = Math.floor(Math.random() * (num1 + 1));
+                processState.currentAnswer = num1 - num2;
+                
+                problemHTML = `
+                    <div class="process-vertical-sum">
+                        ${toPersianNumber(num1)}<br>
+                        ${operator} ${toPersianNumber(num2)}<br>
+                        <div class="process-line"></div>
+                        ؟
+                    </div>
+                    <div class="process-hint-box" style="background: #ffe4e1; border-color: #ff6b6b;">
+                        🔢 ${toPersianNumber(num1)} از ${toPersianNumber(num2)} کم کن<br>
+                        <small>اگر ${toPersianNumber(num2)} = ${toPersianNumber(num1)}، جواب ۰ می‌شه!</small>
+                    </div>
+                `;
+            }
+            else if (processState.currentLevel === 'tens-add') {
+                const tens1 = Math.floor(Math.random() * 9) + 1;
+                const maxTens2 = 10 - tens1;
+                const tens2 = Math.floor(Math.random() * maxTens2) + 1;
+                
+                num1 = tens1 * 10;
+                num2 = tens2 * 10;
+                processState.currentAnswer = num1 + num2;
+                
+                problemHTML = `
+                    <div class="process-vertical-sum">
+                        ${toPersianNumber(num1)}<br>
+                        ${operator} ${toPersianNumber(num2)}<br>
+                        <div class="process-line"></div>
+                        ؟
+                    </div>
+                    <div class="process-hint-box" style="background: #fff3cd; border-color: #ffc107;">
+                        💎 ده‌ها رو با ده‌ها جمع کن!<br>
+                        ${toPersianNumber(tens1)} ده ${operator} ${toPersianNumber(tens2)} ده = ؟ ده<br>
+                        <small>✅ حتماً نتیجه ≤ ۱۰۰ می‌مونه!</small>
+                    </div>
+                `;
+            }
+            else if (processState.currentLevel === 'tens-subtract') {
+                const tens1 = Math.floor(Math.random() * 9) + 1;
+                const tens2 = Math.floor(Math.random() * tens1) + 1;
+                
+                num1 = tens1 * 10;
+                num2 = tens2 * 10;
+                processState.currentAnswer = num1 - num2;
+                
+                problemHTML = `
+                    <div class="process-vertical-sum">
+                        ${toPersianNumber(num1)}<br>
+                        ${operator} ${toPersianNumber(num2)}<br>
+                        <div class="process-line"></div>
+                        ؟
+                    </div>
+                    <div class="process-hint-box" style="background: #e8f5e9; border-color: #4caf50;">
+                        📉 ${toPersianNumber(tens1)} ده از ${toPersianNumber(tens2)} ده کم کن<br>
+                        <small>برای کمک: ${toPersianNumber(tens1)} - ${toPersianNumber(tens2)} = ؟، بعد ۰ اضافه کن!</small>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('processProblemArea').innerHTML = problemHTML;
+            document.getElementById('processInputArea').classList.remove('hidden');
+            document.getElementById('processCheckBtn').classList.remove('hidden');
+            document.getElementById('processAnswerInput').value = '';
+            document.getElementById('processAnswerInput').focus();
+            document.getElementById('processNextBtn').classList.add('hidden');
+            document.getElementById('processFeedback').textContent = '';
+        }
+
+        function checkProcessAnswer() {
+            const userAnswer = parseInt(document.getElementById('processAnswerInput').value) || 0;
+            const feedbackEl = document.getElementById('processFeedback');
+            
+            if (document.getElementById('processAnswerInput').value.trim() === '') {
+                feedbackEl.innerHTML = '<span class="feedback wrong">⛔ اول یک عدد وارد کن!</span>';
+                return;
+            }
+            
+            if (userAnswer === processState.currentAnswer) {
+                processState.correctAnswers++;
+                processState.score += 10;
+                updateOverallScore(10);
+                
+                const messages = [
+                    `آفرین ${studentName}! خیلی عالی بود!`,
+                    `${studentName} جان درست جواب دادی!`,
+                    `عالی ${studentName}! ادامه بده!`,
+                    `تبریک ${studentName}! پاسخ درست بود!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                feedbackEl.className = 'feedback correct success-animation bounce-animation';
+                feedbackEl.innerHTML = randomMessage;
+                
+                playSuccessSound();
+                
+                document.getElementById('processScore').textContent = toPersianNumber(processState.score);
+                document.getElementById('processQuestionNum').textContent = 
+                    `${toPersianNumber(processState.currentQuestionIndex + 1)}/${toPersianNumber(processState.totalQuestions)}`;
+                
+                setTimeout(() => {
+                    feedbackEl.innerHTML += '<br><small style="color: #10b981;">دکمه «سوال بعدی» رو بزن!</small>';
+                }, 1000);
+                
+            } else {
+                processState.score = Math.max(0, processState.score - 5);
+                updateOverallScore(-5);
+                
+                const messages = [
+                    `اشکال نداره ${studentName}، دوباره امتحان کن!`,
+                    `نزدیک بود ${studentName}! دوباره تلاش کن.`,
+                    `نه ${studentName} عزیز، جواب درست ${toPersianNumber(processState.currentAnswer)} است`,
+                    `اشتباه شد ${studentName}، یک بار دیگه امتحان کن!`
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                feedbackEl.className = 'feedback wrong';
+                feedbackEl.innerHTML = randomMessage;
+                
+                document.getElementById('processScore').textContent = toPersianNumber(processState.score);
+            }
+            
+            processState.isAnswered = true;
+            document.getElementById('processAnswerInput').blur();
+            document.getElementById('processNextBtn').classList.remove('hidden');
+            document.getElementById('processCheckBtn').classList.add('hidden');
+        }
+
+        function nextProcessQuestion() {
+            if (processState.currentQuestionIndex + 1 >= processState.totalQuestions) {
+                showCompletion('فرآیندی', processState.score, processState.correctAnswers);
+                return;
+            }
+            
+            processState.currentQuestionIndex++;
+            if (processState.currentQuestionIndex % 5 === 0) {
+                document.getElementById('processLevel').textContent = 
+                    toPersianNumber(Math.min(3, Math.floor(processState.currentQuestionIndex / 5) + 1));
+            }
+            
+            document.getElementById('processProblemArea').innerHTML = 
+                '<p style="font-size: 20px; color: #666;">مسئله بعدی رو بساز!</p>';
+            document.getElementById('processInputArea').classList.add('hidden');
+            document.getElementById('processNextBtn').classList.add('hidden');
+            document.getElementById('processFeedback').textContent = '';
+            document.getElementById('processHintBox').classList.add('hidden');
+        }
+        
+        // ==================== پیام پایان بازی ====================
+        function showCompletion(gameName, score, correct) {
+            playSuccessSound();
+            alert(`🎉 بازی ${gameName} تمام شد ${studentName} عزیز!\n\nامتیاز: ${toPersianNumber(score)}\nپاسخ‌های درست: ${toPersianNumber(correct)} از ۱۵\n\nبرای شروع دوباره به منو برگردید.`);
+            backToMenu();
+        }
+    </script>
+</body>
+</html>
